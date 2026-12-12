@@ -1,6 +1,6 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{resume}[2026/11/10 Single-page academic CV]
-\LoadClass[10pt,letterpaper]{article}
+\ProvidesClass{resume}[2026/12/12 Single-page academic CV]
+\LoadClass[11pt,letterpaper]{article}
 
 \RequirePackage[T1]{fontenc}
 \RequirePackage[utf8]{inputenc}
@@ -15,7 +15,7 @@
 \input{glyphtounicode}
 \pdfgentounicode=1
 
-\definecolor{cvlink}{RGB}{0,102,204}
+\definecolor{cvlink}{RGB}{23,111,192}
 \hypersetup{
   colorlinks=true,
   urlcolor=cvlink,
@@ -33,35 +33,46 @@
 \urlstyle{same}
 \raggedright
 
-\titleformat{\section}{\fontsize{12}{14}\selectfont\bfseries}{}{0pt}{}[\vspace{1pt}\titlerule]
-\titlespacing*{\section}{0pt}{8.5pt}{5pt}
-\setlist[itemize]{leftmargin=10pt,label=\textbullet,topsep=2pt,itemsep=0pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing*{\section}{-1pt}{0.3cm}{0.2cm}
+\setlist{leftmargin=1.1em,parsep=0pt,partopsep=0pt}
+\setlist[enumerate]{label=\arabic*.,labelsep=0.3em,topsep=0pt,itemsep=0.1cm}
+\setlist[itemize]{label=\textbullet,labelsep=0.5em,topsep=0.1cm,itemsep=0pt}
 
 \newcommand{\cvsection}[1]{%
   \Needspace{4\baselineskip}%
   \section{#1}%
 }
 
-\newcommand{\cventry}[2]{%
+\newcommand{\cventry}[4]{%
   \Needspace{3\baselineskip}%
   \noindent\begin{tabularx}{\textwidth}[t]{@{}>{\raggedright\arraybackslash}X@{\hspace{1em}}r@{}}%
-    #1 & #2\\%
+    \textbf{#1}, #2 & #3\\%
   \end{tabularx}\par%
+  \begin{itemize}
+    \item #4
+  \end{itemize}
 }
 
 \newcommand{\cvsep}{\enspace\textbar\enspace}
 \newcommand{\cvheader}[2]{%
   {\centering
     {\fontsize{25}{25}\selectfont #1\par}%
-    \vspace{5pt}%
-    {#2\par}%
+    \vspace{10pt}%
+    {\small #2\par}%
   }%
-  \vspace{2pt}%
+  \vspace{-3.5pt}%
 }
 
-\newcounter{publication}
-\newcommand{\publication}[3]{%
-  \Needspace{5\baselineskip}%
-  \stepcounter{publication}%
-  \arabic{publication}.\ #1. \textquotedbl\textit{#2}\textquotedbl\ (#3).\par%
+\newcommand{\cvauthor}[1]{\underline{\textbf{#1}}}
+\newcommand{\publication}[4]{%
+  \Needspace{6\baselineskip}%
+  \item \textbf{#1}\par
+  #2\par
+  \vspace{1.5pt}%
+  #3\par
+  % The summary bullet shares the number column with the paper above it.
+  \begin{itemize}[leftmargin=0pt]
+    \item #4
+  \end{itemize}
 }

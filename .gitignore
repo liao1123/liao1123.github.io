@@ -2,3 +2,17 @@
 .preview/
 __pycache__/
 *.py[cod]
+
+# LaTeX build artifacts
+/cv/build/
+/cv/**/*.aux
+/cv/**/*.bbl
+/cv/**/*.blg
+/cv/**/*.idx
+/cv/**/*.ilg
+/cv/**/*.ind
+/cv/**/*.lof
+/cv/**/*.log
+/cv/**/*.out
+/cv/**/*.synctex.gz
+/cv/**/*.toc
